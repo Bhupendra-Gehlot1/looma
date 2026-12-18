@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+# `vite build` runs inside the container and would read a copied .env, so a
+# developer's local values could end up in a deployed bundle.
+.env
+.env.*
+!.env.example

@@ -1,0 +1,143 @@
+/*
+ * Decap, dressed as Looma: white, ink and one sky-blue accent, in Inter. Decap styles itself with
+ * generated class names, so these rules match the stable part of each name. The values are the same
+ * ones as the Looma shell (src/styles.css): ink #0F172A, sky #0EA5E9, paper #F8FAFC.
+ */
+:root {
+  --ink: #0f172a;
+  --sky: #0ea5e9;
+  --sky-tint: #e0f2fe;
+  --paper: #f8fafc;
+  --hairline: #e2e8f0;
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink);
+}
+
+/* The top bar and the cards */
+[class*='AppHeader-css'],
+[class*='AppHeader-'][class*='css'] {
+  background: #fff !important;
+  box-shadow: 0 1px 0 var(--hairline) !important;
+  border-bottom: 0 !important;
+}
+[class*='-card-card'] {
+  background: #fff !important;
+  border: 1px solid var(--hairline);
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Navigation: sky for what is active (React Router marks it with .active) */
+[class*='AppHeaderNavList'] a.active,
+[class*='AppHeaderNavList'] a.active * {
+  color: var(--sky) !important;
+}
+[class*='AppHeaderNavList'] a:not(.active) {
+  color: #64748b !important;
+}
+[class*='SidebarNavList'] a.active {
+  background: var(--sky-tint) !important;
+  border-left-color: var(--sky) !important;
+  color: var(--ink) !important;
+}
+[class*='SidebarNavList'] a.active svg,
+[class*='SidebarNavList'] a.active * {
+  color: var(--sky) !important;
+}
+
+/* Buttons: ink for the main action, sky when pressed or focused */
+[class*='-button-button'][class*='gray'],
+[class*='AppHeaderQuickNewButton'],
+[class*='CollectionTopNewButton'] {
+  background: var(--ink) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+[class*='AppHeaderQuickNewButton']:hover,
+[class*='CollectionTopNewButton']:hover {
+  background: #1e293b !important;
+}
+[class*='-button-button'][class*='blue'],
+[class*='-button-button'][class*='success'] {
+  background: var(--sky) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+[class*='-button-button'][class*='lightRed'],
+[class*='-button-button'][class*='red'] {
+  border-radius: 8px !important;
+}
+
+/* Fields */
+input[type='text'],
+input[type='search'],
+input[type='number'],
+input[type='url'],
+textarea,
+select,
+[class*='SearchContainer'] {
+  border-radius: 8px !important;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--sky) !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgb(14 165 233 / 0.2) !important;
+}
+
+/* Links and the view toggles */
+a:not([class*='AppHeader']):not([class*='sidebar']) {
+  color: var(--sky);
+}
+[class*='ViewControlsButton'][class*='active'],
+[class*='ViewControlsButton'].active {
+  color: var(--sky) !important;
+}
+
+/* Editor: field labels, toolbar and toggles in the same palette */
+[class*='FieldLabel'],
+[class*='ControlContainer'] label {
+  background: var(--sky-tint) !important;
+  color: #0369a1 !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+[class*='FieldLabel'][class*='active'],
+[class*='FieldLabel'][class*='Active'] {
+  background: var(--sky) !important;
+  color: #fff !important;
+}
+[class*='ToolbarContainer'],
+[class*='EditorToolbar'] [class*='Toolbar'] {
+  background: #f1f5f9 !important;
+}
+[class*='Switch'] [class*='Handle'],
+[class*='ToggleLabel'][class*='active'] {
+  color: var(--sky) !important;
+}
+[class*='ToolbarButton'][class*='active'],
+[class*='ToolbarButton']:hover {
+  color: var(--sky) !important;
+}
+[class*='PreviewPaneToggle'],
+[class*='ViewControls'] {
+  color: var(--sky);
+}
+[class*='SaveButton'],
+[class*='ToolbarSectionMain'] button[class*='button']:not([disabled]) {
+  background: var(--sky) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}

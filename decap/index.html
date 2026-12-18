@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Looma page editor</title>
+  </head>
+  <body>
+    <script>
+      // Looma passes the configuration itself (src/decap/main.ts); do not look for a config.yml.
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <!-- Pinned. Loaded here, not bundled: bundling it ran the stage container out of memory. -->
+    <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js"></script>
+    <script type="module" src="/src/decap/main.ts"></script>
+  </body>
+</html>

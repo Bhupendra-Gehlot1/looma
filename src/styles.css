@@ -1,0 +1,552 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * The theme lives here.
+ *
+ * shadcn components never name a colour; they name a *role* (`bg-background`,
+ * `text-muted-foreground`, `border-input`), and those resolve to the variables
+ * below. So this block — plus packages/config/tailwind.js, which maps the roles
+ * onto Tailwind — is the whole design system. Restyling the app is editing
+ * these twenty lines, not the components.
+ *
+ * The values are CRED's, transcribed from `@cred/rhythm-tokens` (which this
+ * replaced: it overwrote Tailwind's palette wholesale, which shadcn's
+ * components cannot be built on). Each is annotated with the rhythm token it
+ * came from, so the lineage stays checkable.
+ */
+
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* white with a breath of blue #F8FAFC */
+    --foreground: 222 47% 11%; /* ink #0F172A */
+
+    --card: 0 0% 100%; /* pop white 500 #FFFFFF */
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    /*
+     * NeoPOP's primary action is a pop-black block, not a blue one. Blue moves
+     * to `--info`, which is what the design system uses it for: links.
+     */
+    --primary: 222 47% 11%; /* ink #0F172A */
+    --primary-foreground: 0 0% 100%;
+
+    --info: 199 89% 48%; /* sky blue #0EA5E9 — the one accent */
+
+    --secondary: 0 0% 94%; /* white-300 #EFEFEF */
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 24%; /* pop black 200 #3D3D3D — passes AA on white */
+
+    --accent: 199 89% 90%; /* sky tint, for selection */
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 7 84% 57%; /* red-500 #EE4D37 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 154 94% 39%; /* success 500 #06C270 — also the "pop" accent */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 29 86% 57%; /* orange-500 #F08D32 */
+    --warning-foreground: 0 0% 5%;
+
+    --border: 0 0% 90%; /* hairline #E6E6E6 */
+    --input: 0 0% 82%; /* a step darker, so fields read as fields */
+    --ring: 199 89% 48%;
+
+    /* The nav rail: NeoPOP's dark surface stack. */
+    --rail: 222 47% 11%; /* ink */
+    --rail-foreground: 0 0% 100%;
+    --rail-muted: 0 0% 54%; /* #8A8A8A */
+    --rail-accent: 222 40% 16%; /* pop black 300 #161616 */
+    --rail-raised: 222 42% 14%; /* pop black 400 #121212 — icon discs */
+
+    --radius: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    /*
+     * 14px medium, not 12px regular. The first cut used 12px and read as
+     * washed out; measuring the render showed the text was already near-black,
+     * so the fix was weight and size, not a darker colour.
+     */
+    @apply bg-background text-foreground font-sans text-sm font-medium tracking-pop;
+    margin: 0;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+
+@layer components {
+  /*
+   * NeoPOP's elevated block, used by <Button>. The face is the element; the
+   * right and bottom edges are two parallelograms hung off it, so their outer
+   * corners meet on a diagonal. Depth is `--depth`; colours are `--edge-r` and
+   * `--edge-b`, set per variant.
+   *
+   * On press the face moves by the depth and the edges fold away, which is the
+   * whole interaction: the block is pushed flat against the page.
+   */
+  .pop-elevated {
+    --depth: 3px;
+    position: relative;
+    margin-right: var(--depth);
+    margin-bottom: var(--depth);
+  }
+
+  .pop-elevated::before,
+  .pop-elevated::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    transition: opacity 80ms ease-out;
+  }
+
+  /* Right edge. */
+  .pop-elevated::before {
+    top: 0;
+    left: 100%;
+    width: var(--depth);
+    height: calc(100% + var(--depth));
+    background: var(--edge-r);
+    clip-path: polygon(0 0, 100% var(--depth), 100% 100%, 0 calc(100% - var(--depth)));
+  }
+
+  /* Bottom edge. */
+  .pop-elevated::after {
+    top: 100%;
+    left: 0;
+    width: calc(100% + var(--depth));
+    height: var(--depth);
+    background: var(--edge-b);
+    clip-path: polygon(0 0, calc(100% - var(--depth)) 0, 100% 100%, var(--depth) 100%);
+  }
+
+  .pop-elevated:active {
+    transform: translate(var(--depth), var(--depth));
+  }
+
+  .pop-elevated:active::before,
+  .pop-elevated:active::after,
+  .pop-elevated:disabled::before,
+  .pop-elevated:disabled::after {
+    opacity: 0;
+  }
+
+  /*
+   * Named classes for the editor and schema builder only.
+   *
+   * Utilities inline are the default everywhere else. These earn a name because
+   * the editor renders them recursively — a field, inside a slice, inside a row
+   * — and repeating a fifteen-class string at every level is how that markup
+   * stops being readable.
+   */
+
+  /* --- page furniture --- */
+  .page-head {
+    @apply mb-7 flex flex-wrap items-start justify-between gap-4;
+  }
+
+  .head-actions {
+    @apply flex shrink-0 items-center gap-2;
+  }
+
+  .crumbs {
+    @apply mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground;
+  }
+
+  .subtle {
+    @apply text-sm font-medium leading-6 text-muted-foreground;
+  }
+
+  .section-head {
+    @apply mb-3 mt-8 text-[11px] font-bold uppercase tracking-label text-muted-foreground;
+  }
+
+  .narrow {
+    @apply flex max-w-[620px] flex-col gap-5;
+  }
+
+  .state {
+    @apply flex justify-center py-20;
+  }
+
+  .link {
+    @apply text-info underline decoration-info/30 underline-offset-4 transition hover:decoration-info;
+  }
+
+  /* NeoPOP's section label: small, bold, uppercase, widely tracked. */
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase leading-4 tracking-label text-muted-foreground;
+  }
+
+  .row {
+    @apply flex flex-wrap items-start gap-2;
+  }
+
+  .stack {
+    @apply flex flex-col items-start gap-2;
+  }
+
+  .chips {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .inline-check {
+    @apply flex items-center gap-2 text-sm text-muted-foreground;
+  }
+
+  /* --- banners --- */
+  .banner {
+    @apply mb-6 border-l-[3px] px-4 py-3.5 text-sm leading-6;
+  }
+
+  .banner ul {
+    @apply mt-2 list-disc pl-5;
+  }
+
+  .banner-actions {
+    @apply mt-3 flex flex-wrap gap-2;
+  }
+
+  /* Tinted backgrounds, via colour-mix on the semantic token so a theme change
+   * carries through rather than leaving a stale hardcoded tint behind. */
+  .banner-error {
+    @apply border-destructive/30 border-l-destructive text-destructive;
+    background: color-mix(in srgb, hsl(var(--destructive)) 8%, white);
+  }
+
+  .banner-warn {
+    @apply border-warning/40 border-l-warning;
+    color: color-mix(in srgb, hsl(var(--warning)) 80%, black);
+    background: color-mix(in srgb, hsl(var(--warning)) 12%, white);
+  }
+
+  .banner-info {
+    @apply border-l-info text-foreground/80;
+    background: color-mix(in srgb, hsl(var(--info)) 5%, white);
+  }
+
+  /* --- editor shell --- */
+  .editor {
+    @apply grid items-start gap-7;
+    grid-template-columns: minmax(0, 1fr) 272px;
+  }
+
+  @media (max-width: 1000px) {
+    .editor {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .editor-form {
+    @apply flex min-w-0 flex-col gap-7 border border-foreground/10 bg-card p-7;
+  }
+
+  .editor-side {
+    @apply flex flex-col gap-5;
+  }
+
+  .editor-side section {
+    @apply flex flex-col gap-3 border border-foreground/10 bg-card p-5;
+  }
+
+  .editor-side p {
+    @apply text-sm font-medium leading-6 text-muted-foreground;
+  }
+
+  .editor-side h3 {
+    @apply mb-2 text-[11px] font-bold uppercase tracking-label text-muted-foreground;
+  }
+
+  .versions {
+    @apply flex list-none flex-col gap-3 p-0;
+  }
+
+  .versions li {
+    @apply flex items-start justify-between gap-2 border-b pb-3 text-sm last:border-0 last:pb-0;
+  }
+
+  /* --- fields --- */
+  .field {
+    @apply flex flex-col gap-2;
+  }
+
+  .field-head {
+    @apply flex items-baseline justify-between gap-3;
+  }
+
+  .field-label {
+    @apply text-sm font-semibold text-foreground;
+  }
+
+  .field-id {
+    @apply shrink-0 font-sans text-[10px] font-bold uppercase tracking-[1.5px] text-muted-foreground/60;
+  }
+
+  .field-hint {
+    @apply text-sm font-medium leading-6 text-muted-foreground;
+  }
+
+  .field-error {
+    @apply text-sm font-medium text-destructive;
+  }
+
+  .req {
+    @apply text-destructive;
+  }
+
+  .nest {
+    @apply flex flex-col gap-4 border-l border-foreground/10 pl-4;
+  }
+
+  /* --- repeater --- */
+  .repeater {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  .entry {
+    @apply flex w-full flex-col gap-4 border-l-[3px] border-foreground/10 bg-background p-4 pl-5 transition-colors focus-within:border-success;
+  }
+
+  .entry-head {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .entry-n {
+    @apply text-[11px] font-bold uppercase tracking-label text-muted-foreground;
+  }
+
+  .entry-actions {
+    @apply flex shrink-0 gap-1.5;
+  }
+
+  /* --- slices: a coloured spine, so a page body reads as a stack of blocks --- */
+  .slices {
+    @apply flex flex-col items-start gap-4;
+  }
+
+  .slice {
+    @apply flex w-full flex-col gap-4 border border-l-success bg-card p-5;
+    border-left-width: 3px;
+  }
+
+  .slice-head {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .slice-items {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  /*
+   * A slice row with several fields IS a table row, so it is laid out as one.
+   * Stacked vertically, the real recovery-agencies page (31 rows x 5 columns)
+   * produced 155 full-width editors and about twenty screens of scrolling.
+   */
+  .row-grid {
+    @apply grid gap-3;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .slice-items-head {
+    @apply text-[11px] font-bold uppercase tracking-label text-muted-foreground;
+  }
+
+  /*
+   * Inside a table row, the field-type chip is noise: the recovery-agencies
+   * page is 31 rows of 5 richtext cells, so it printed "richtext" 155 times.
+   * The type is worth stating once per schema field, not once per cell.
+   */
+  .row-grid .field-id {
+    @apply hidden;
+  }
+
+  /* With the chip gone the label can use the full cell width. */
+  .row-grid .field-head {
+    @apply block;
+  }
+
+  .slice-add {
+    @apply flex flex-wrap gap-2;
+  }
+
+  /* --- schema builder --- */
+  .builder {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  .builder-field {
+    @apply flex w-full flex-col gap-3 border border-foreground/10 bg-card p-4 transition-colors hover:border-foreground/20 focus-within:border-success/60;
+  }
+
+  .builder-row {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* --- rich-text editor body --- */
+  /*
+   * These selectors target markup the browser creates as the editor types, so
+   * there is no JSX to hang classes on.
+   */
+  .rt-body {
+    @apply px-3 py-2 text-sm leading-6 outline-none;
+    min-height: 38px;
+  }
+
+  /* Prose fields get room to breathe; table cells stay compact. */
+  .rt-roomy .rt-body {
+    min-height: 88px;
+  }
+
+  .rt-body > * + * {
+    @apply mt-2;
+  }
+
+  .rt-body h1 {
+    @apply font-display text-2xl font-semibold;
+  }
+
+  .rt-body h2 {
+    @apply text-xl font-semibold;
+  }
+
+  .rt-body h3 {
+    @apply text-lg font-semibold;
+  }
+
+  .rt-body h4,
+  .rt-body h5,
+  .rt-body h6 {
+    @apply text-base font-semibold;
+  }
+
+  .rt-body ul,
+  .rt-body ol {
+    @apply pl-6;
+  }
+
+  .rt-body ul {
+    list-style: disc;
+  }
+
+  .rt-body ol {
+    list-style: decimal;
+  }
+
+  .rt-body li {
+    @apply my-1;
+  }
+
+  .rt-body a {
+    @apply text-info underline underline-offset-2;
+  }
+
+  .rt-body strong {
+    @apply font-semibold;
+  }
+
+  .rt-body pre {
+    @apply rounded-lg bg-muted p-3 font-mono text-xs;
+    white-space: pre-wrap;
+  }
+
+  .rt-body img {
+    @apply max-w-full rounded-lg;
+  }
+
+  .rt-body figure {
+    @apply my-2;
+  }
+
+  .rt-body:empty::before {
+    @apply text-muted-foreground/60;
+  }
+
+  /* Thin scrollbars inside panels. */
+  .scroll-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroll-slim::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+}
+
+/* Rendered Markdown in the Pages editor and review screens. */
+.md-preview {
+  font-size: 15px;
+  line-height: 1.7;
+  color: hsl(var(--foreground));
+  overflow-wrap: anywhere;
+}
+.md-preview > * + * {
+  margin-top: 0.9em;
+}
+.md-preview h1,
+.md-preview h2,
+.md-preview h3,
+.md-preview h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.md-preview h1 {
+  font-size: 1.6em;
+}
+.md-preview h2 {
+  font-size: 1.3em;
+  margin-top: 1.4em;
+}
+.md-preview h3 {
+  font-size: 1.1em;
+}
+.md-preview ul,
+.md-preview ol {
+  padding-left: 1.4em;
+}
+.md-preview ul {
+  list-style: disc;
+}
+.md-preview ol {
+  list-style: decimal;
+}
+.md-preview a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-preview blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 1em;
+  color: hsl(var(--muted-foreground));
+}
+.md-preview code {
+  font-size: 0.9em;
+  background: hsl(var(--muted));
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.md-preview img {
+  display: block;
+  max-width: 96px;
+  height: auto;
+}
