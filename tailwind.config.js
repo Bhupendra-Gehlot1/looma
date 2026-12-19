@@ -1,16 +1,14 @@
 /**
- * Tailwind, configured for shadcn/ui with CRED's palette.
+ * Tailwind, configured for shadcn/ui with the app's palette.
  *
  * shadcn components are written against *semantic* tokens (`bg-background`,
  * `text-muted-foreground`, `border-input`…) that resolve to CSS variables. That
  * indirection is the point: the variables live in one place (styles.css), so
  * the whole app is re-themed from there rather than by editing components.
  *
- * The variable *values* are CRED's, carried over from `@cred/rhythm-tokens`,
- * which this replaces. That plugin overwrote Tailwind's palette and type scale
- * wholesale, which shadcn cannot work with — its components need the default
- * scale plus the semantic names. So the tokens are transcribed by hand instead,
- * and the result still reads as CRED while being ours to change.
+ * The variable *values* are transcribed by hand. That keeps Tailwind's default
+ * palette and type scale, which shadcn components expect, while still exposing
+ * the semantic names the components use.
  */
 import tailwindcssAnimate from 'tailwindcss-animate';
 
@@ -53,9 +51,9 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        // Status colours, still rhythm's. Named by meaning so a status pill
+        // Status colours. Named by meaning so a status pill
         // never hardcodes a hex.
-        /** Links and inline actions — NeoPOP's `info`. Primary is pop black now. */
+        /** Links and inline actions — the info accent. Primary is ink now. */
         info: 'hsl(var(--info))',
         success: {
           DEFAULT: 'hsl(var(--success))',
@@ -65,7 +63,7 @@ export default {
           DEFAULT: 'hsl(var(--warning))',
           foreground: 'hsl(var(--warning-foreground))',
         },
-        /** The dark rail. CRED's palette is dark-first; this is its `black`. */
+        /** The dark rail uses the dark end of the palette. */
         rail: {
           DEFAULT: 'hsl(var(--rail))',
           foreground: 'hsl(var(--rail-foreground))',
@@ -75,7 +73,7 @@ export default {
         },
       },
       /*
-       * NeoPOP is square. Every named radius resolves to the one variable, so
+       * The shape is square. Every named radius resolves to the one variable, so
        * the components keep their `rounded-lg` intent and the theme decides.
        * `rounded-full` is left alone: status dots and icon discs stay round.
        */
@@ -88,11 +86,11 @@ export default {
         '2xl': 'var(--radius)',
       },
       fontFamily: {
-        // CRED's faces, still loaded from @cred/rhythm-fonts.
-        sans: ['Inter', 'gilroy', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // One family throughout: Gilroy at heavier weights does the display work.
-        display: ['Inter', 'gilroy', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Only for typing identifiers and code; names on screen stay in Gilroy.
+        // Interface and display both start with Inter, then the system stack.
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // One family throughout: Inter at heavier weights does the display work.
+        display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Only for typing identifiers and code; names on screen stay in Inter.
         mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       boxShadow: {
@@ -100,7 +98,7 @@ export default {
         lift: '0 16px 40px -16px hsl(var(--foreground) / 0.25)',
         rail: 'inset -1px 0 0 rgba(255, 255, 255, 0.08)',
         /*
-         * NeoPOP's "plunk": a solid extrusion down and to the right. Stacked
+         * The "plunk" elevation: a solid extrusion down and to the right. Stacked
          * one-pixel steps rather than one 3px offset, so the corners chamfer
          * diagonally and the face reads as a raised block, not a drop shadow.
          * The colour is `--edge`, set per variant.

@@ -1,7 +1,7 @@
 import { Toaster as Sonner } from 'sonner';
 
 /**
- * Toasts, replacing rhythm's `toast` + `ToastPlaceholder`.
+ * Toasts, replacing the previous toast component.
  *
  * sonner is imperative in the same way (`toast.success(...)` from anywhere, no
  * context threading), so the call sites port across unchanged. Styling is via

@@ -5,10 +5,10 @@ import axios from 'axios';
  * what is live at `/content/pages`, so a page published in the editor shows up
  * here under /p/<slug> without any change to this app.
  */
-const client = axios.create({ baseURL: import.meta.env.VITE_API_GATEWAY_HOST });
+const client = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL });
 /** The signed-in person's own pages: the session cookies go along. */
 const mine = axios.create({
-  baseURL: import.meta.env.VITE_API_GATEWAY_HOST,
+  baseURL: import.meta.env.VITE_API_BASE_URL,
   withCredentials: true,
 });
 

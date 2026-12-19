@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * NeoPOP's elevated button: a flat face on two angled edge planes, one down
+ * The elevated button: a flat face on two angled edge planes, one down
  * the right and one along the bottom, each a different shade so the block
  * reads as lit from the top left. The planes are `::before`/`::after` (see
  * `.pop-elevated` in styles.css) rather than a box-shadow, because only real
@@ -16,8 +16,7 @@ import { cn } from '@/lib/utils';
  */
 const buttonVariants = cva(
   // Shared: focus ring, disabled state, and icon sizing so `<Button><Plus/>New</Button>`
-  // needs no per-call icon classes. Arrows nudge right on hover, as they do on
-  // NeoPOP's list rows.
+  // needs no per-call icon classes. Arrows nudge right on hover.
   'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-sm font-bold tracking-pop transition-[transform,background-color,border-color,color] duration-100 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_.lucide-arrow-right]:transition-transform hover:[&_.lucide-arrow-right]:translate-x-0.5',
   {
     variants: {
@@ -25,7 +24,7 @@ const buttonVariants = cva(
         // Pop-black face, graphite edges.
         default:
           'pop-elevated disabled:bg-foreground/[0.07] disabled:text-foreground/35 disabled:opacity-100 bg-primary text-primary-foreground [--edge-b:#5c5c5c] [--edge-r:#3d3d3d]',
-        // NeoPOP's white CTA, for dark surfaces: grey edges, as in CRED cash.
+        // White CTA for dark surfaces: grey edges keep it legible.
         inverse:
           'pop-elevated disabled:bg-foreground/[0.07] disabled:text-foreground/35 disabled:opacity-100 bg-white text-foreground [--edge-b:#8a8a8a] [--edge-r:#5c5c5c]',
         destructive:

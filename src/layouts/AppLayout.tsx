@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 /**
  * App shell: a pop-black rail beside a light workspace.
  *
- * The rail is NeoPOP's dark surface stack (#0D0D0D, #121212 discs, #161616 for
+ * The rail is the dark surface stack (#0D0D0D, #121212 discs, #161616 for
  * the active row) and the workspace stays light — editors spend all day
  * reading and writing prose in it, and long-form text is easier on white.
  *

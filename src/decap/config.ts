@@ -1,6 +1,6 @@
 import { LAYOUTS, type LayoutDef } from './layouts';
 
-const API = (import.meta.env.VITE_API_GATEWAY_HOST ?? '').replace(/\/+$/, '');
+const API = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 
 /** Where guest pages and each person's own pages live in the content repository. */
 const GUEST_DIR = 'content/pages';

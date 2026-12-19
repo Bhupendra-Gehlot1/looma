@@ -1,4 +1,3 @@
-import '@cred/rhythm-fonts';
 import './styles.css';
 
 import React from 'react';

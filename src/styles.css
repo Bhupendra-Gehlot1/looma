@@ -7,14 +7,11 @@
  *
  * shadcn components never name a colour; they name a *role* (`bg-background`,
  * `text-muted-foreground`, `border-input`), and those resolve to the variables
- * below. So this block — plus packages/config/tailwind.js, which maps the roles
- * onto Tailwind — is the whole design system. Restyling the app is editing
- * these twenty lines, not the components.
+ * below. So this block — plus the Tailwind config, which maps the roles onto
+ * Tailwind — is the whole design system. Restyling the app is editing these
+ * lines, not the components.
  *
- * The values are CRED's, transcribed from `@cred/rhythm-tokens` (which this
- * replaced: it overwrote Tailwind's palette wholesale, which shadcn's
- * components cannot be built on). Each is annotated with the rhythm token it
- * came from, so the lineage stays checkable.
+ * The values are the app's palette, annotated with their source hex where useful.
  */
 
 @layer base {
@@ -29,7 +26,7 @@
     --popover-foreground: 0 0% 5%;
 
     /*
-     * NeoPOP's primary action is a pop-black block, not a blue one. Blue moves
+     * The primary action is a dark block, not a blue one. Blue moves
      * to `--info`, which is what the design system uses it for: links.
      */
     --primary: 222 47% 11%; /* ink #0F172A */
@@ -59,7 +56,7 @@
     --input: 0 0% 82%; /* a step darker, so fields read as fields */
     --ring: 199 89% 48%;
 
-    /* The nav rail: NeoPOP's dark surface stack. */
+    /* The nav rail: the dark surface stack. */
     --rail: 222 47% 11%; /* ink */
     --rail-foreground: 0 0% 100%;
     --rail-muted: 0 0% 54%; /* #8A8A8A */
@@ -96,7 +93,7 @@
 
 @layer components {
   /*
-   * NeoPOP's elevated block, used by <Button>. The face is the element; the
+   * The elevated block, used by <Button>. The face is the element; the
    * right and bottom edges are two parallelograms hung off it, so their outer
    * corners meet on a diagonal. Depth is `--depth`; colours are `--edge-r` and
    * `--edge-b`, set per variant.
@@ -192,7 +189,7 @@
     @apply text-info underline decoration-info/30 underline-offset-4 transition hover:decoration-info;
   }
 
-  /* NeoPOP's section label: small, bold, uppercase, widely tracked. */
+  /* The section label: small, bold, uppercase, widely tracked. */
   .eyebrow {
     @apply text-[11px] font-bold uppercase leading-4 tracking-label text-muted-foreground;
   }

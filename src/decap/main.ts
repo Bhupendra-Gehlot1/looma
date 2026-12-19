@@ -25,7 +25,7 @@ declare global {
  * host, so without this the session cookies would never be sent. Calls to the Management API
  * are repeated with credentials, and once with a fresh session if the short-lived cookie ran out.
  */
-const API = (import.meta.env.VITE_API_GATEWAY_HOST ?? '').replace(/\/+$/, '');
+const API = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 const realFetch = window.fetch.bind(window);
 window.fetch = async (input, init) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;

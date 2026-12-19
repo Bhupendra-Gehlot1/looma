@@ -1,5 +1,5 @@
 /**
- * Management API paths, relative to VITE_API_GATEWAY_HOST (which already includes
+ * Management API paths, relative to VITE_API_BASE_URL (which already includes
  * looma-service's own path prefix).
  */
 

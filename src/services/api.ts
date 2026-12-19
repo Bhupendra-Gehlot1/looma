@@ -10,7 +10,7 @@ import { refreshSession } from './auth';
  * that fails is the person sent to sign in again.
  */
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_GATEWAY_HOST,
+  baseURL: import.meta.env.VITE_API_BASE_URL,
   withCredentials: true,
   headers: { 'content-type': 'application/json' },
 });

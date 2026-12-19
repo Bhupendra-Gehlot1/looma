@@ -16,7 +16,7 @@ export interface SignedInUser {
   guest?: boolean;
 }
 
-const gateway = (import.meta.env.VITE_API_GATEWAY_HOST ?? '').replace(/\/+$/, '');
+const gateway = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 
 /** No interceptors: a failed sign-in must not trigger the refresh-and-redirect of the app client. */
 export const authClient = axios.create({
