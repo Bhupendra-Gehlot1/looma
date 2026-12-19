@@ -1,0 +1,39 @@
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Proxy the backend through Netlify so the browser talks to its own origin.
+# Replace __BACKEND_URL__ with your Render service URL, e.g.
+#   https://looma-service.onrender.com
+# Do not include a trailing slash. The /looma-service prefix is preserved.
+[[redirects]]
+  from = "/looma-service/*"
+  to = "https://__BACKEND_URL__/looma-service/:splat"
+  status = 200
+
+# Decap CMS editor page: its own HTML entry point, shown in a frame.
+[[redirects]]
+  from = "/decap/*"
+  to = "/decap/index.html"
+  status = 200
+
+# SPA fallback: every other route is handled by React Router in the browser.
+# Static files in dist/ (assets, etc.) are served directly and never reach here.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/decap/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self' https://__BACKEND_URL__;"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

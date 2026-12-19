@@ -29,7 +29,7 @@ gateway in front of either app. The browser calls looma-service directly.
   starts it with the `proxy` backend pointing at looma-service
   `POST /admin/decap` (with credentials), after reading `/admin/me` to build the
   collections: `my-*` for everyone, the guest ones for admins.
-- Save opens a pull request into `develop` of looma-templates; Decap shows _In
+- Save opens a pull request into `main` of looma-templates; Decap shows _In
   review_ until the GitHub checks pass, then _Ready_; Publish merges it.
 - `/guest` and `/p/<name>` read looma-service's public `GET /content/pages[/<name>]`;
   `/<username>/pages` reads `GET /content/me/pages[/<name>]` (session required, own
