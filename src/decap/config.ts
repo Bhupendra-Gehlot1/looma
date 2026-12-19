@@ -93,7 +93,11 @@ function collections(prefix: string, folder: string, labelPrefix: string) {
 export function buildDecapConfig(me: { username: string; admin: boolean; guest?: boolean }) {
   return {
     load_config_file: false,
-    backend: { name: 'proxy', proxy_url: `${API}/admin/decap`, branch: import.meta.env.VITE_PAGES_BASE_BRANCH ?? 'main' },
+    backend: {
+      name: 'proxy',
+      proxy_url: `${API}/admin/decap`,
+      branch: import.meta.env.VITE_PAGES_BASE_BRANCH ?? 'main',
+    },
     publish_mode: 'editorial_workflow',
     // The editor cannot upload files (images are addresses), but Decap wants a folder.
     media_folder: 'content/media',
