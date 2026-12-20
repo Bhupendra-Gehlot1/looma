@@ -6,12 +6,12 @@
   NODE_VERSION = "22"
 
 # Proxy the backend through Netlify so the browser talks to its own origin.
-# Replace __BACKEND_URL__ with your Render service URL, e.g.
+# Replace looma-service.onrender.com with your Render service URL, e.g.
 #   https://looma-service.onrender.com
 # Do not include a trailing slash. The /looma-service prefix is preserved.
 [[redirects]]
   from = "/looma-service/*"
-  to = "https://__BACKEND_URL__/looma-service/:splat"
+  to = "https://looma-service.onrender.com/looma-service/:splat"
   status = 200
 
 # Decap CMS editor page: its own HTML entry point, shown in a frame.
@@ -31,7 +31,7 @@
   for = "/decap/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "frame-ancestors 'self' https://__BACKEND_URL__;"
+    Content-Security-Policy = "frame-ancestors 'self' https://looma-service.onrender.com;"
 
 [[headers]]
   for = "/assets/*"
