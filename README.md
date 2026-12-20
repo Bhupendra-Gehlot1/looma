@@ -1,4 +1,4 @@
-# Looma — admin UI
+# Looma - admin UI
 
 The web app for **Looma**, a small Markdown CMS. People sign in (or continue as a guest), write
 pages in [Decap CMS](https://decapcms.org), and publish them through GitHub pull requests. Published
